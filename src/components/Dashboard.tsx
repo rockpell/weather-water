@@ -4,7 +4,11 @@ import confetti from "canvas-confetti";
 import { useWaterContext } from "../context/WaterContext";
 import { WeatherWidget, WeatherData } from "./WeatherWidget";
 
-export const Dashboard: React.FC = () => {
+interface DashboardProps {
+  onGoStats: () => void;
+}
+
+export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
   const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile } = useWaterContext();
 
   // Mock Weather Data (API 연동 시 이곳의 상태를 실제 데이터로 업데이트합니다)
@@ -164,7 +168,10 @@ export const Dashboard: React.FC = () => {
           </>
         )}
 
-        <div style={{ marginTop: import.meta.env.DEV ? "0px" : "16px", marginBottom: "24px" }}>
+        <div style={{ marginTop: import.meta.env.DEV ? "0px" : "16px", marginBottom: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
+          <Button size="large" style={{ width: "100%" }} onClick={onGoStats}>
+            주간 통계 보기
+          </Button>
           <Button variant="weak" size="small" style={{ width: "100%" }} onClick={clearProfile}>
             프로필 다시 설정
           </Button>

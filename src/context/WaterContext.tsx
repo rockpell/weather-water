@@ -16,6 +16,7 @@ interface WaterContextType {
   setProfile: (profile: UserProfile) => void;
   clearProfile: () => void;
   dailyLog: DailyLog;
+  history: Record<string, number>;
   addIntake: (amount: number) => void;
   targetWater: number;
   resetIntake: () => void;
@@ -25,11 +26,15 @@ const WaterContext = createContext<WaterContextType | undefined>(undefined);
 
 const getTodayString = () => {
   const today = new Date();
-  return `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+  const y = today.getFullYear();
+  const m = String(today.getMonth() + 1).padStart(2, '0');
+  const d = String(today.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 };
 
 export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [profile, setProfileState] = useState<UserProfile | null>(null);
+  const [history, setHistoryState] = useState<Record<string, number>>({});
   const [dailyLog, setDailyLogState] = useState<DailyLog>({
     date: getTodayString(),
     intakeAmount: 0,
@@ -45,17 +50,35 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setProfileState(JSON.parse(savedProfile));
     }
 
+    const todayStr = getTodayString();
+    let initialHistory: Record<string, number> = {};
+    const savedHistory = localStorage.getItem("water_history");
+    if (savedHistory) {
+      initialHistory = JSON.parse(savedHistory);
+      setHistoryState(initialHistory);
+    }
+
     const savedLog = localStorage.getItem("water_daily_log");
+    let currentIntake = 0;
     if (savedLog) {
       const parsedLog: DailyLog = JSON.parse(savedLog);
-      if (parsedLog.date === getTodayString()) {
-        setDailyLogState(parsedLog);
-      } else {
-        // Reset if it's a new day
-        setDailyLogState({ date: getTodayString(), intakeAmount: 0 });
+      if (parsedLog.date === todayStr) {
+        currentIntake = parsedLog.intakeAmount;
       }
     }
+    
+    setDailyLogState({ date: todayStr, intakeAmount: currentIntake });
+    
+    if (initialHistory[todayStr] === undefined) {
+      initialHistory[todayStr] = currentIntake;
+      setHistoryState({ ...initialHistory });
+      localStorage.setItem("water_history", JSON.stringify(initialHistory));
+    }
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem("water_daily_log", JSON.stringify(dailyLog));
+  }, [dailyLog]);
 
   useEffect(() => {
     if (profile) {
@@ -65,10 +88,6 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setTargetWater(profile.weight * multiplier);
     }
   }, [profile]);
-
-  useEffect(() => {
-    localStorage.setItem("water_daily_log", JSON.stringify(dailyLog));
-  }, [dailyLog]);
 
   const setProfile = (newProfile: UserProfile) => {
     setProfileState(newProfile);
@@ -80,22 +99,37 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const addIntake = (amount: number) => {
-    setDailyLogState((prev) => ({
-      ...prev,
-      intakeAmount: prev.intakeAmount + amount,
-    }));
+    setDailyLogState((prev) => {
+      const newAmount = prev.intakeAmount + amount;
+      
+      setHistoryState((prevHistory) => {
+        const newHistory = { ...prevHistory, [prev.date]: newAmount };
+        localStorage.setItem("water_history", JSON.stringify(newHistory));
+        return newHistory;
+      });
+
+      return { ...prev, intakeAmount: newAmount };
+    });
   };
 
   const resetIntake = () => {
-    setDailyLogState({
-      date: getTodayString(),
-      intakeAmount: 0,
+    setDailyLogState((prev) => {
+      const todayStr = getTodayString();
+      setHistoryState((prevHistory) => {
+        const newHistory = { ...prevHistory, [todayStr]: 0 };
+        localStorage.setItem("water_history", JSON.stringify(newHistory));
+        return newHistory;
+      });
+      return {
+        date: todayStr,
+        intakeAmount: 0,
+      };
     });
   };
 
   return (
     <WaterContext.Provider
-      value={{ profile, setProfile, clearProfile, dailyLog, addIntake, targetWater, resetIntake }}
+      value={{ profile, setProfile, clearProfile, dailyLog, history, addIntake, targetWater, resetIntake }}
     >
       {children}
     </WaterContext.Provider>
