@@ -166,7 +166,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
           ) : (
             <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(beverageSettings.cup)}>
               <span style={{ fontSize: "24px", marginBottom: "8px" }}>🥤</span>
-              <span>종이컵 1잔 ({beverageSettings.cup}mL)</span>
+              <span>한 컵 ({beverageSettings.cup}mL)</span>
             </Button>
           )}
 
@@ -185,7 +185,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
           ) : (
             <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(beverageSettings.bottle)}>
               <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
-              <span>생수 1병 ({beverageSettings.bottle}mL)</span>
+              <span>한 병 ({beverageSettings.bottle}mL)</span>
             </Button>
           )}
 
