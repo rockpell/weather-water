@@ -138,9 +138,9 @@ export const Dashboard: React.FC = () => {
             <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
             <span>생수 1병 (500mL)</span>
           </Button>
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => handleDrink(-300)}>
+          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => handleDrink(-150)}>
             <span style={{ fontSize: "24px", marginBottom: "8px" }}>☕️</span>
-            <span style={{ color: "#F04452", fontWeight: "600" }}>커피/녹차 1잔 (수분 강탈 -300mL)</span>
+            <span style={{ color: "#F04452", fontWeight: "600" }}>커피/차 1잔 (수분 손실 -150mL)</span>
           </Button>
         </div>
 
