@@ -16,11 +16,18 @@ export const Dashboard: React.FC = () => {
   const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(false); // 실제론 초기에 true로 시작
 
   // 날씨 보너스 계산 (임시 로직: 기온 25도 이상이거나 습도 70% 미만이면 +300mL)
-  // 스펙 문서에 따른 정확한 알고리즘은 2주 차 API 연동 시 완성됩니다.
   const weatherBonus = weatherData.temperature > 25 ? 300 : 0; 
   const finalTargetWater = targetWater + weatherBonus;
 
-  const progressPercentage = Math.min((dailyLog.intakeAmount / finalTargetWater) * 100, 100);
+  const actualPercentage = (dailyLog.intakeAmount / finalTargetWater) * 100;
+  const progressWidth = Math.min(actualPercentage, 100);
+
+  let progressColor = "#3182F6"; // 기본 파랑
+  if (actualPercentage >= 150) {
+    progressColor = "#F04452"; // 과다 섭취 (빨강)
+  } else if (actualPercentage >= 100) {
+    progressColor = "#04C09E"; // 달성 (초록)
+  }
 
   const handleDrink = (amount: number) => {
     const isAlreadyReached = dailyLog.intakeAmount >= finalTargetWater;
@@ -81,21 +88,30 @@ export const Dashboard: React.FC = () => {
           {/* Progress Bar Container */}
           <div style={{ width: "100%", height: "16px", backgroundColor: "#E5E8EB", borderRadius: "8px", marginTop: "24px", overflow: "hidden" }}>
             <div style={{ 
-              width: `${progressPercentage}%`, 
+              width: `${progressWidth}%`, 
               height: "100%", 
-              backgroundColor: "#3182F6", 
-              transition: "width 0.3s ease-in-out" 
+              backgroundColor: progressColor, 
+              transition: "all 0.3s ease-in-out" 
             }} />
           </div>
           
           <div style={{ display: "flex", justifyContent: "space-between", width: "100%", marginTop: "8px" }}>
-            <span style={{ fontSize: "14px", color: "#3182F6", fontWeight: "bold" }}>
+            <span style={{ fontSize: "14px", color: progressColor, fontWeight: "bold" }}>
               {dailyLog.intakeAmount.toLocaleString()} mL 마심
             </span>
-            <span style={{ fontSize: "14px", color: "#8B95A1" }}>
-              {progressPercentage.toFixed(0)}%
+            <span style={{ fontSize: "14px", color: actualPercentage > 100 ? progressColor : "#8B95A1", fontWeight: actualPercentage > 100 ? "bold" : "normal" }}>
+              {actualPercentage.toFixed(0)}%
             </span>
           </div>
+
+          {/* Warning for Excessive Intake */}
+          {actualPercentage >= 150 && (
+            <div style={{ marginTop: "16px", padding: "12px", backgroundColor: "rgba(240, 68, 82, 0.1)", borderRadius: "8px", width: "100%", boxSizing: "border-box" }}>
+              <span style={{ fontSize: "13px", color: "#F04452", fontWeight: 600, display: "block", textAlign: "center", lineHeight: 1.4 }}>
+                ⚠️ 너무 많은 수분을 섭취하셨습니다!<br/>단기간 과다 수분 섭취는 수분 중독을 유발할 수 있습니다.
+              </span>
+            </div>
+          )}
         </div>
 
         <h3 style={{ fontSize: "20px", color: "#191F28", fontWeight: 700, margin: "0 0 16px 0" }}>
