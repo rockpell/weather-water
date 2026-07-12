@@ -1,12 +1,22 @@
 import { Button, ListRow, Top } from "@toss/tds-mobile";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useWaterContext } from "../context/WaterContext";
+import { WeatherWidget, WeatherData } from "./WeatherWidget";
 
 export const Dashboard: React.FC = () => {
   const { profile, dailyLog, targetWater, addIntake, resetIntake } = useWaterContext();
 
-  // For Week 1, Weather Bonus is 0. Will be implemented in Week 2.
-  const weatherBonus = 0; 
+  // Mock Weather Data (API 연동 시 이곳의 상태를 실제 데이터로 업데이트합니다)
+  const [weatherData, setWeatherData] = useState<WeatherData>({
+    temperature: 28.5,
+    humidity: 60,
+    condition: "Clear",
+  });
+  const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(false); // 실제론 초기에 true로 시작
+
+  // 날씨 보너스 계산 (임시 로직: 기온 25도 이상이거나 습도 70% 미만이면 +300mL)
+  // 스펙 문서에 따른 정확한 알고리즘은 2주 차 API 연동 시 완성됩니다.
+  const weatherBonus = weatherData.temperature > 25 ? 300 : 0; 
   const finalTargetWater = targetWater + weatherBonus;
 
   const progressPercentage = Math.min((dailyLog.intakeAmount / finalTargetWater) * 100, 100);
@@ -27,6 +37,13 @@ export const Dashboard: React.FC = () => {
       />
 
       <div style={{ padding: "0 24px", marginTop: "16px", flex: 1, overflowY: "auto" }}>
+        {/* Weather Widget */}
+        <WeatherWidget 
+          weather={weatherData} 
+          isLoading={isWeatherLoading} 
+          bonusWater={weatherBonus} 
+        />
+
         {/* Progress Display */}
         <div style={{
           backgroundColor: "#F2F4F6",
@@ -96,3 +113,4 @@ export const Dashboard: React.FC = () => {
     </div>
   );
 };
+

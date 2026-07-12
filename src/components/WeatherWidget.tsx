@@ -1,0 +1,83 @@
+import { ListRow } from "@toss/tds-mobile";
+import React from "react";
+
+export interface WeatherData {
+  temperature: number; // °C
+  humidity: number; // %
+  condition: "Clear" | "Clouds" | "Rain" | "Snow" | "Loading";
+}
+
+interface WeatherWidgetProps {
+  weather: WeatherData;
+  isLoading: boolean;
+  bonusWater: number; // 추가 권장 수분량 (mL)
+}
+
+export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ weather, isLoading, bonusWater }) => {
+  // 불쾌지수 계산식: 1.8 * T - 0.55 * (1 - H/100) * (1.8 * T - 26) + 32
+  const calculateDiscomfortIndex = (temp: number, hum: number) => {
+    return 1.8 * temp - 0.55 * (1 - hum / 100) * (1.8 * temp - 26) + 32;
+  };
+
+  const getDiscomfortLevel = (di: number) => {
+    if (di < 68) return { label: "낮음 쾌적", color: "#3182F6", emoji: "😌" }; // 파랑
+    if (di < 75) return { label: "보통", color: "#04C09E", emoji: "🙂" }; // 초록
+    if (di < 80) return { label: "높음", color: "#F98600", emoji: "😓" }; // 주황
+    return { label: "매우 높음", color: "#F04452", emoji: "🥵" }; // 빨강
+  };
+
+  const getWeatherIcon = (condition: string) => {
+    switch (condition) {
+      case "Clear": return "☀️";
+      case "Clouds": return "☁️";
+      case "Rain": return "🌧️";
+      case "Snow": return "❄️";
+      default: return "⏳";
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div style={{ backgroundColor: "#F9FAFB", borderRadius: "16px", padding: "20px", marginBottom: "24px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontSize: "16px", color: "#8B95A1", fontWeight: 600 }}>현재 위치 날씨를 불러오는 중...</span>
+        </div>
+      </div>
+    );
+  }
+
+  const di = calculateDiscomfortIndex(weather.temperature, weather.humidity);
+  const diLevel = getDiscomfortLevel(di);
+
+  return (
+    <div style={{ backgroundColor: "#F9FAFB", borderRadius: "16px", padding: "20px", marginBottom: "24px" }}>
+      <div style={{ display: "flex", alignItems: "center", marginBottom: "16px" }}>
+        <span style={{ fontSize: "32px", marginRight: "12px" }}>{getWeatherIcon(weather.condition)}</span>
+        <div>
+          <h4 style={{ margin: 0, fontSize: "20px", color: "#191F28", fontWeight: "bold" }}>
+            {weather.temperature}°C, 습도 {weather.humidity}%
+          </h4>
+          <span style={{ fontSize: "14px", color: "#4E5968", marginTop: "4px", display: "inline-block" }}>
+            불쾌지수: {diLevel.emoji} <strong style={{ color: diLevel.color }}>{diLevel.label}</strong> ({di.toFixed(1)})
+          </span>
+        </div>
+      </div>
+
+      <div style={{ backgroundColor: "#FFFFFF", padding: "16px", borderRadius: "12px", border: "1px solid #F2F4F6" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{ fontSize: "14px", color: "#4E5968", fontWeight: 500 }}>
+            🔥 날씨에 따른 추가 권장량
+          </span>
+          <span style={{ fontSize: "16px", color: "#3182F6", fontWeight: "bold" }}>
+            +{bonusWater} mL
+          </span>
+        </div>
+        <p style={{ margin: "8px 0 0 0", fontSize: "13px", color: "#8B95A1", lineHeight: 1.4 }}>
+          {bonusWater > 0 
+            ? "덥고 건조한 날씨라 물을 더 마시는 게 좋아요!" 
+            : "날씨가 쾌적해서 기본 수분량만 채우셔도 충분해요."}
+        </p>
+      </div>
+    </div>
+  );
+};
