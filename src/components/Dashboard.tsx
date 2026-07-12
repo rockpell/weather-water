@@ -20,20 +20,23 @@ export const Dashboard: React.FC = () => {
   const finalTargetWater = targetWater + weatherBonus;
 
   const actualPercentage = (dailyLog.intakeAmount / finalTargetWater) * 100;
-  const progressWidth = Math.min(actualPercentage, 100);
+  const progressWidth = Math.max(Math.min(actualPercentage, 100), 0); // 0 밑으로 내려가지 않도록 보정
 
   let progressColor = "#3182F6"; // 기본 파랑
   if (actualPercentage >= 150) {
     progressColor = "#F04452"; // 과다 섭취 (빨강)
   } else if (actualPercentage >= 100) {
     progressColor = "#04C09E"; // 달성 (초록)
+  } else if (actualPercentage < 0) {
+    progressColor = "#F98600"; // 마이너스 상태 (주황)
   }
 
   const handleDrink = (amount: number) => {
     const isAlreadyReached = dailyLog.intakeAmount >= finalTargetWater;
     addIntake(amount);
     
-    if (!isAlreadyReached && dailyLog.intakeAmount + amount >= finalTargetWater) {
+    // 폭죽 이펙트: 새롭게 100%를 달성했을 때만 (수분이 줄었다가 다시 달성해도 터짐)
+    if (amount > 0 && !isAlreadyReached && dailyLog.intakeAmount + amount >= finalTargetWater) {
       confetti({
         particleCount: 150,
         spread: 80,
@@ -99,7 +102,7 @@ export const Dashboard: React.FC = () => {
             <span style={{ fontSize: "14px", color: progressColor, fontWeight: "bold" }}>
               {dailyLog.intakeAmount.toLocaleString()} mL 마심
             </span>
-            <span style={{ fontSize: "14px", color: actualPercentage > 100 ? progressColor : "#8B95A1", fontWeight: actualPercentage > 100 ? "bold" : "normal" }}>
+            <span style={{ fontSize: "14px", color: actualPercentage > 100 || actualPercentage < 0 ? progressColor : "#8B95A1", fontWeight: actualPercentage > 100 || actualPercentage < 0 ? "bold" : "normal" }}>
               {actualPercentage.toFixed(0)}%
             </span>
           </div>
@@ -109,6 +112,14 @@ export const Dashboard: React.FC = () => {
             <div style={{ marginTop: "16px", padding: "12px", backgroundColor: "rgba(240, 68, 82, 0.1)", borderRadius: "8px", width: "100%", boxSizing: "border-box" }}>
               <span style={{ fontSize: "13px", color: "#F04452", fontWeight: 600, display: "block", textAlign: "center", lineHeight: 1.4 }}>
                 ⚠️ 너무 많은 수분을 섭취하셨습니다!<br/>단기간 과다 수분 섭취는 수분 중독을 유발할 수 있습니다.
+              </span>
+            </div>
+          )}
+          {/* Warning for Negative Intake */}
+          {actualPercentage < 0 && (
+            <div style={{ marginTop: "16px", padding: "12px", backgroundColor: "rgba(249, 134, 0, 0.1)", borderRadius: "8px", width: "100%", boxSizing: "border-box" }}>
+              <span style={{ fontSize: "13px", color: "#F98600", fontWeight: 600, display: "block", textAlign: "center", lineHeight: 1.4 }}>
+                🚨 카페인으로 인해 수분이 빚지고 있어요!<br/>물을 서둘러 보충해 주세요.
               </span>
             </div>
           )}
@@ -126,6 +137,10 @@ export const Dashboard: React.FC = () => {
           <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(500)}>
             <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
             <span>생수 1병 (500mL)</span>
+          </Button>
+          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => handleDrink(-300)}>
+            <span style={{ fontSize: "24px", marginBottom: "8px" }}>☕️</span>
+            <span style={{ color: "#F04452", fontWeight: "600" }}>커피/녹차 1잔 (수분 강탈 -300mL)</span>
           </Button>
         </div>
 
