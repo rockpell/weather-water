@@ -61,7 +61,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ onBack }) => {
         <div style={{ width: "100%", height: 300, marginTop: "24px", backgroundColor: COLORS.bgChart, padding: "16px 0", borderRadius: "16px" }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke=COLORS.border />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={COLORS.border} />
               <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fill: COLORS.textCaption, fontSize: 12 }} dy={10} />
               <YAxis tickLine={false} axisLine={false} tick={{ fill: COLORS.textCaption, fontSize: 12 }} />
               <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(49, 130, 246, 0.05)" }} />
