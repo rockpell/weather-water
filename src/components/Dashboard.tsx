@@ -98,21 +98,28 @@ export const Dashboard: React.FC = () => {
           </Button>
         </div>
 
-        <ListRow
-          contents={
-            <ListRow.Texts
-              type="1RowTypeA"
-              top="프로필 정보 (디버그용)"
-              topProps={{ color: "grey" }}
+        {import.meta.env.DEV && (
+          <>
+            <ListRow
+              contents={
+                <ListRow.Texts
+                  type="1RowTypeA"
+                  top="프로필 정보 (디버그용)"
+                  topProps={{ color: "grey" }}
+                />
+              }
+              right={<span style={{ fontSize: "15px", color: "#4E5968" }}>{profile?.height}cm / {profile?.weight}kg</span>}
             />
-          }
-          right={<span style={{ fontSize: "15px", color: "#4E5968" }}>{profile?.height}cm / {profile?.weight}kg</span>}
-        />
-        <div style={{ display: "flex", gap: "12px", marginTop: "16px", marginBottom: "24px" }}>
-          <Button variant="weak" size="small" style={{ flex: 1 }} onClick={resetIntake}>
-            오늘 기록 초기화
-          </Button>
-          <Button variant="weak" size="small" style={{ flex: 1 }} onClick={clearProfile}>
+            <div style={{ marginTop: "16px", marginBottom: "8px" }}>
+              <Button variant="weak" size="small" style={{ width: "100%" }} onClick={resetIntake}>
+                오늘 기록 초기화 (디버그용)
+              </Button>
+            </div>
+          </>
+        )}
+
+        <div style={{ marginTop: import.meta.env.DEV ? "0px" : "16px", marginBottom: "24px" }}>
+          <Button variant="weak" size="small" style={{ width: "100%" }} onClick={clearProfile}>
             프로필 다시 설정
           </Button>
         </div>
