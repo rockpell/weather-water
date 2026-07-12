@@ -1,5 +1,6 @@
 import { Button, ListRow, Top } from "@toss/tds-mobile";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import confetti from "canvas-confetti";
 import { useWaterContext } from "../context/WaterContext";
 import { WeatherWidget, WeatherData } from "./WeatherWidget";
 
@@ -22,7 +23,18 @@ export const Dashboard: React.FC = () => {
   const progressPercentage = Math.min((dailyLog.intakeAmount / finalTargetWater) * 100, 100);
 
   const handleDrink = (amount: number) => {
+    const isAlreadyReached = dailyLog.intakeAmount >= finalTargetWater;
     addIntake(amount);
+    
+    if (!isAlreadyReached && dailyLog.intakeAmount + amount >= finalTargetWater) {
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#3182F6', '#04C09E', '#F98600', '#F2F4F6'],
+        zIndex: 9999
+      });
+    }
   };
 
   return (
@@ -61,6 +73,9 @@ export const Dashboard: React.FC = () => {
           </span>
           <span style={{ fontSize: "32px", color: "#191F28", fontWeight: "bold" }}>
             {finalTargetWater.toLocaleString()} mL
+          </span>
+          <span style={{ fontSize: "12px", color: "#8B95A1", marginTop: "8px", textAlign: "center", lineHeight: 1.4 }}>
+            ※ 식사로 섭취하는 수분을 제외하고<br />순수하게 마셔야 할 물의 양이에요.
           </span>
 
           {/* Progress Bar Container */}
