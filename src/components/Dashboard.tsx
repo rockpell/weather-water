@@ -150,41 +150,48 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "32px" }}>
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => !isEditingBeverages && handleDrink(beverageSettings.cup)}>
-            <span style={{ fontSize: "24px", marginBottom: "8px" }}>🥤</span>
-            {isEditingBeverages ? (
+          
+          {isEditingBeverages ? (
+            <div style={{ display: "flex", flexDirection: "column", padding: "16px", backgroundColor: "#F2F4F6", borderRadius: "16px", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ fontSize: "24px", marginBottom: "8px" }}>🥤</span>
               <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <input 
                   type="number" 
                   value={tempBeverages.cup} 
                   onChange={(e) => setTempBeverages({...tempBeverages, cup: Number(e.target.value)})}
                   style={{ width: "60px", textAlign: "center", padding: "4px", borderRadius: "4px", border: "1px solid #E5E8EB" }}
-                /> <span style={{ fontSize: "13px" }}>mL</span>
+                /> <span style={{ fontSize: "13px", color: "#4E5968" }}>mL</span>
               </div>
-            ) : (
+            </div>
+          ) : (
+            <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(beverageSettings.cup)}>
+              <span style={{ fontSize: "24px", marginBottom: "8px" }}>🥤</span>
               <span>종이컵 1잔 ({beverageSettings.cup}mL)</span>
-            )}
-          </Button>
+            </Button>
+          )}
 
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => !isEditingBeverages && handleDrink(beverageSettings.bottle)}>
-            <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
-            {isEditingBeverages ? (
+          {isEditingBeverages ? (
+            <div style={{ display: "flex", flexDirection: "column", padding: "16px", backgroundColor: "#F2F4F6", borderRadius: "16px", alignItems: "center", justifyContent: "center" }}>
+              <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
               <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <input 
                   type="number" 
                   value={tempBeverages.bottle} 
                   onChange={(e) => setTempBeverages({...tempBeverages, bottle: Number(e.target.value)})}
                   style={{ width: "60px", textAlign: "center", padding: "4px", borderRadius: "4px", border: "1px solid #E5E8EB" }}
-                /> <span style={{ fontSize: "13px" }}>mL</span>
+                /> <span style={{ fontSize: "13px", color: "#4E5968" }}>mL</span>
               </div>
-            ) : (
+            </div>
+          ) : (
+            <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(beverageSettings.bottle)}>
+              <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
               <span>생수 1병 ({beverageSettings.bottle}mL)</span>
-            )}
-          </Button>
+            </Button>
+          )}
 
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => !isEditingBeverages && handleDrink(beverageSettings.coffee)}>
-            <span style={{ fontSize: "24px", marginBottom: "8px" }}>☕️</span>
-            {isEditingBeverages ? (
+          {isEditingBeverages ? (
+            <div style={{ display: "flex", flexDirection: "column", padding: "16px", backgroundColor: "rgba(240, 68, 82, 0.05)", borderRadius: "16px", alignItems: "center", justifyContent: "center", gridColumn: "span 2" }}>
+              <span style={{ fontSize: "24px", marginBottom: "8px" }}>☕️</span>
               <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                 <span style={{ color: "#F04452", fontSize: "13px", fontWeight: "600" }}>수분 손실 </span>
                 <input 
@@ -194,10 +201,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
                   style={{ width: "60px", textAlign: "center", padding: "4px", borderRadius: "4px", border: "1px solid #F04452", color: "#F04452" }}
                 /> <span style={{ color: "#F04452", fontSize: "13px" }}>mL</span>
               </div>
-            ) : (
+            </div>
+          ) : (
+            <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => handleDrink(beverageSettings.coffee)}>
+              <span style={{ fontSize: "24px", marginBottom: "8px" }}>☕️</span>
               <span style={{ color: "#F04452", fontWeight: "600" }}>커피/차 1잔 (수분 손실 {beverageSettings.coffee}mL)</span>
-            )}
-          </Button>
+            </Button>
+          )}
+
         </div>
 
         {import.meta.env.DEV && (
