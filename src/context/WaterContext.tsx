@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { calculateBaseTarget } from "../utils/calculations";
 
 export interface UserProfile {
   height: number;
@@ -101,9 +102,7 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     if (profile) {
       localStorage.setItem("water_profile", JSON.stringify(profile));
-      // Base calculation: Male = 35mL/kg, Female = 30mL/kg
-      const multiplier = profile.gender === "male" ? 35 : 30;
-      setTargetWater(profile.weight * multiplier);
+      setTargetWater(calculateBaseTarget(profile.weight, profile.gender));
     }
   }, [profile]);
 

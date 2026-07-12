@@ -6,6 +6,7 @@ import { useWaterContext } from "../context/WaterContext";
 import { WeatherWidget, WeatherData } from "./WeatherWidget";
 import { WaterProgress } from "./WaterProgress";
 import { WaterDrinkButtons } from "./WaterDrinkButtons";
+import { calculateWeatherBonus } from "../utils/calculations";
 
 interface DashboardProps {
   onGoStats: () => void;
@@ -22,8 +23,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
   });
   const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(false); // 실제론 초기에 true로 시작
 
-  // 날씨 보너스 계산 (임시 로직: 기온 25도 이상이거나 습도 70% 미만이면 +300mL)
-  const weatherBonus = weatherData.temperature > 25 ? 300 : 0; 
+  // 날씨 보너스 계산
+  const weatherBonus = calculateWeatherBonus(weatherData.temperature); 
   const finalTargetWater = targetWater + weatherBonus;
 
   const handleDrink = (amount: number) => {
