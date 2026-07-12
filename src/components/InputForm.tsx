@@ -1,11 +1,12 @@
-import { Button, ListRow, Top } from "@toss/tds-mobile";
+import { Button, Top } from "@toss/tds-mobile";
 import React, { useState } from "react";
 import { useWaterContext } from "../context/WaterContext";
 
 export const InputForm: React.FC = () => {
   const { setProfile } = useWaterContext();
-  const [height, setHeight] = useState<string>("");
-  const [weight, setWeight] = useState<string>("");
+  const [height, setHeight] = useState<string>("170");
+  const [weight, setWeight] = useState<string>("65");
+  const [gender, setGender] = useState<"male" | "female">("male");
 
   const handleSubmit = () => {
     const parsedHeight = parseFloat(height);
@@ -19,6 +20,7 @@ export const InputForm: React.FC = () => {
     setProfile({
       height: parsedHeight,
       weight: parsedWeight,
+      gender,
     });
   };
 
@@ -31,12 +33,34 @@ export const InputForm: React.FC = () => {
         subtitleBottom={
           <Top.SubtitleParagraph size={17}>
             정확한 목표 수분량을 계산하기 위해<br />
-            키와 몸무게를 알려주세요.
+            키와 몸무게, 성별을 알려주세요.
           </Top.SubtitleParagraph>
         }
       />
 
       <div style={{ padding: "0 24px", marginTop: "24px", flex: 1 }}>
+        
+        {/* 성별 선택 */}
+        <div style={{ marginBottom: "24px" }}>
+          <label style={{ fontSize: "15px", color: "#4E5968", fontWeight: 600, display: "block", marginBottom: "8px" }}>
+            성별
+          </label>
+          <div style={{ display: "flex", gap: "12px" }}>
+            <Button
+              style={{ flex: 1, backgroundColor: gender === "male" ? "#3182F6" : "#F2F4F6", color: gender === "male" ? "#FFF" : "#4E5968" }}
+              onClick={() => setGender("male")}
+            >
+              남성
+            </Button>
+            <Button
+              style={{ flex: 1, backgroundColor: gender === "female" ? "#3182F6" : "#F2F4F6", color: gender === "female" ? "#FFF" : "#4E5968" }}
+              onClick={() => setGender("female")}
+            >
+              여성
+            </Button>
+          </div>
+        </div>
+
         <div style={{ marginBottom: "24px" }}>
           <label style={{ fontSize: "15px", color: "#4E5968", fontWeight: 600, display: "block", marginBottom: "8px" }}>
             키 (cm)
@@ -93,3 +117,4 @@ export const InputForm: React.FC = () => {
     </div>
   );
 };
+

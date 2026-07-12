@@ -3,6 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 export interface UserProfile {
   height: number;
   weight: number;
+  gender: "male" | "female";
 }
 
 export interface DailyLog {
@@ -33,7 +34,7 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     intakeAmount: 0,
   });
 
-  // Calculate base target water (Weight * 30) + (WeatherBonus - to be added later)
+  // Calculate base target water based on gender and weight
   const [targetWater, setTargetWater] = useState<number>(0);
 
   useEffect(() => {
@@ -58,8 +59,9 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     if (profile) {
       localStorage.setItem("water_profile", JSON.stringify(profile));
-      // Base calculation: 30mL per 1kg
-      setTargetWater(profile.weight * 30);
+      // Base calculation: Male = 35mL/kg, Female = 30mL/kg
+      const multiplier = profile.gender === "male" ? 35 : 30;
+      setTargetWater(profile.weight * multiplier);
     }
   }, [profile]);
 
