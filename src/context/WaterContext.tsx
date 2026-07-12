@@ -11,6 +11,12 @@ export interface DailyLog {
   intakeAmount: number; // in mL
 }
 
+export interface BeverageSettings {
+  cup: number;
+  bottle: number;
+  coffee: number; // typically negative
+}
+
 interface WaterContextType {
   profile: UserProfile | null;
   setProfile: (profile: UserProfile) => void;
@@ -20,6 +26,8 @@ interface WaterContextType {
   addIntake: (amount: number) => void;
   targetWater: number;
   resetIntake: () => void;
+  beverageSettings: BeverageSettings;
+  updateBeverageSettings: (settings: BeverageSettings) => void;
 }
 
 const WaterContext = createContext<WaterContextType | undefined>(undefined);
@@ -39,6 +47,11 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     date: getTodayString(),
     intakeAmount: 0,
   });
+  const [beverageSettings, setBeverageSettingsState] = useState<BeverageSettings>({
+    cup: 200,
+    bottle: 500,
+    coffee: -150,
+  });
 
   // Calculate base target water based on gender and weight
   const [targetWater, setTargetWater] = useState<number>(0);
@@ -48,6 +61,11 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const savedProfile = localStorage.getItem("water_profile");
     if (savedProfile) {
       setProfileState(JSON.parse(savedProfile));
+    }
+
+    const savedBeverages = localStorage.getItem("water_beverages");
+    if (savedBeverages) {
+      setBeverageSettingsState(JSON.parse(savedBeverages));
     }
 
     const todayStr = getTodayString();
@@ -127,9 +145,14 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   };
 
+  const updateBeverageSettings = (settings: BeverageSettings) => {
+    setBeverageSettingsState(settings);
+    localStorage.setItem("water_beverages", JSON.stringify(settings));
+  };
+
   return (
     <WaterContext.Provider
-      value={{ profile, setProfile, clearProfile, dailyLog, history, addIntake, targetWater, resetIntake }}
+      value={{ profile, setProfile, clearProfile, dailyLog, history, addIntake, targetWater, resetIntake, beverageSettings, updateBeverageSettings }}
     >
       {children}
     </WaterContext.Provider>

@@ -9,7 +9,10 @@ interface DashboardProps {
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
-  const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile } = useWaterContext();
+  const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile, beverageSettings, updateBeverageSettings } = useWaterContext();
+
+  const [isEditingBeverages, setIsEditingBeverages] = useState(false);
+  const [tempBeverages, setTempBeverages] = useState(beverageSettings);
 
   // Mock Weather Data (API 연동 시 이곳의 상태를 실제 데이터로 업데이트합니다)
   const [weatherData, setWeatherData] = useState<WeatherData>({
@@ -129,22 +132,71 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
           )}
         </div>
 
-        <h3 style={{ fontSize: "20px", color: "#191F28", fontWeight: 700, margin: "0 0 16px 0" }}>
-          물 마시기 기록
-        </h3>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "0 0 16px 0" }}>
+          <h3 style={{ fontSize: "20px", color: "#191F28", fontWeight: 700, margin: 0 }}>
+            물 마시기 기록
+          </h3>
+          <span 
+            style={{ fontSize: "14px", color: "#3182F6", fontWeight: 600, cursor: "pointer", padding: "4px 8px" }}
+            onClick={() => {
+              if (isEditingBeverages) {
+                updateBeverageSettings(tempBeverages);
+              }
+              setIsEditingBeverages(!isEditingBeverages);
+            }}
+          >
+            {isEditingBeverages ? "완료" : "용량 수정"}
+          </span>
+        </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "32px" }}>
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(200)}>
+          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => !isEditingBeverages && handleDrink(beverageSettings.cup)}>
             <span style={{ fontSize: "24px", marginBottom: "8px" }}>🥤</span>
-            <span>종이컵 1잔 (200mL)</span>
+            {isEditingBeverages ? (
+              <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                <input 
+                  type="number" 
+                  value={tempBeverages.cup} 
+                  onChange={(e) => setTempBeverages({...tempBeverages, cup: Number(e.target.value)})}
+                  style={{ width: "60px", textAlign: "center", padding: "4px", borderRadius: "4px", border: "1px solid #E5E8EB" }}
+                /> <span style={{ fontSize: "13px" }}>mL</span>
+              </div>
+            ) : (
+              <span>종이컵 1잔 ({beverageSettings.cup}mL)</span>
+            )}
           </Button>
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => handleDrink(500)}>
+
+          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto" }} onClick={() => !isEditingBeverages && handleDrink(beverageSettings.bottle)}>
             <span style={{ fontSize: "24px", marginBottom: "8px" }}>🫙</span>
-            <span>생수 1병 (500mL)</span>
+            {isEditingBeverages ? (
+              <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                <input 
+                  type="number" 
+                  value={tempBeverages.bottle} 
+                  onChange={(e) => setTempBeverages({...tempBeverages, bottle: Number(e.target.value)})}
+                  style={{ width: "60px", textAlign: "center", padding: "4px", borderRadius: "4px", border: "1px solid #E5E8EB" }}
+                /> <span style={{ fontSize: "13px" }}>mL</span>
+              </div>
+            ) : (
+              <span>생수 1병 ({beverageSettings.bottle}mL)</span>
+            )}
           </Button>
-          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => handleDrink(-150)}>
+
+          <Button variant="weak" style={{ display: "flex", flexDirection: "column", padding: "16px", height: "auto", gridColumn: "span 2", backgroundColor: "rgba(240, 68, 82, 0.05)" }} onClick={() => !isEditingBeverages && handleDrink(beverageSettings.coffee)}>
             <span style={{ fontSize: "24px", marginBottom: "8px" }}>☕️</span>
-            <span style={{ color: "#F04452", fontWeight: "600" }}>커피/차 1잔 (수분 손실 -150mL)</span>
+            {isEditingBeverages ? (
+              <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                <span style={{ color: "#F04452", fontSize: "13px", fontWeight: "600" }}>수분 손실 </span>
+                <input 
+                  type="number" 
+                  value={tempBeverages.coffee} 
+                  onChange={(e) => setTempBeverages({...tempBeverages, coffee: Number(e.target.value)})}
+                  style={{ width: "60px", textAlign: "center", padding: "4px", borderRadius: "4px", border: "1px solid #F04452", color: "#F04452" }}
+                /> <span style={{ color: "#F04452", fontSize: "13px" }}>mL</span>
+              </div>
+            ) : (
+              <span style={{ color: "#F04452", fontWeight: "600" }}>커피/차 1잔 (수분 손실 {beverageSettings.coffee}mL)</span>
+            )}
           </Button>
         </div>
 
