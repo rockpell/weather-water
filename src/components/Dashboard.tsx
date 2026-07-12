@@ -1,3 +1,4 @@
+import { COLORS } from "../constants/colors";
 import { Button, ListRow, Top } from "@toss/tds-mobile";
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
@@ -35,7 +36,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
         particleCount: 150,
         spread: 80,
         origin: { y: 0.6 },
-        colors: ['#3182F6', '#04C09E', '#F98600', '#F2F4F6'],
+        colors: [COLORS.primary, COLORS.success, COLORS.warning, COLORS.bgLight],
         zIndex: 9999
       });
     }
@@ -78,7 +79,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
                   topProps={{ color: "grey" }}
                 />
               }
-              right={<span style={{ fontSize: "15px", color: "#4E5968" }}>{profile?.height}cm / {profile?.weight}kg</span>}
+              right={<span style={{ fontSize: "15px", color: COLORS.textSubtitle }}>{profile?.height}cm / {profile?.weight}kg</span>}
             />
             <div style={{ marginTop: "16px", marginBottom: "8px" }}>
               <Button variant="weak" size="small" style={{ width: "100%" }} onClick={resetIntake}>

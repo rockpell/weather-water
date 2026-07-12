@@ -1,3 +1,4 @@
+import { COLORS } from "../constants/colors";
 import { Top, Button } from "@toss/tds-mobile";
 import React from "react";
 import { useWaterContext } from "../context/WaterContext";
@@ -32,9 +33,9 @@ export const Statistics: React.FC<StatisticsProps> = ({ onBack }) => {
   const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div style={{ backgroundColor: "#fff", padding: "12px", border: "1px solid #E5E8EB", borderRadius: "8px", boxShadow: "0 4px 6px rgba(0,0,0,0.05)" }}>
-          <p style={{ margin: "0 0 8px", fontWeight: "bold", color: "#4E5968" }}>{label}</p>
-          <p style={{ margin: 0, color: "#3182F6", fontWeight: "bold" }}>
+        <div style={{ backgroundColor: COLORS.white, padding: "12px", border: "1px solid #E5E8EB", borderRadius: "8px", boxShadow: "0 4px 6px rgba(0,0,0,0.05)" }}>
+          <p style={{ margin: "0 0 8px", fontWeight: "bold", color: COLORS.textSubtitle }}>{label}</p>
+          <p style={{ margin: 0, color: COLORS.primary, fontWeight: "bold" }}>
             {payload[0].value.toLocaleString()} mL 마심
           </p>
         </div>
@@ -57,16 +58,16 @@ export const Statistics: React.FC<StatisticsProps> = ({ onBack }) => {
       />
 
       <div style={{ padding: "0 24px", flex: 1, overflowY: "auto" }}>
-        <div style={{ width: "100%", height: 300, marginTop: "24px", backgroundColor: "#F9FAFB", padding: "16px 0", borderRadius: "16px" }}>
+        <div style={{ width: "100%", height: 300, marginTop: "24px", backgroundColor: COLORS.bgChart, padding: "16px 0", borderRadius: "16px" }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E8EB" />
-              <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fill: "#8B95A1", fontSize: 12 }} dy={10} />
-              <YAxis tickLine={false} axisLine={false} tick={{ fill: "#8B95A1", fontSize: 12 }} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke=COLORS.border />
+              <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fill: COLORS.textCaption, fontSize: 12 }} dy={10} />
+              <YAxis tickLine={false} axisLine={false} tick={{ fill: COLORS.textCaption, fontSize: 12 }} />
               <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(49, 130, 246, 0.05)" }} />
               <Bar dataKey="amount" radius={[4, 4, 0, 0]} maxBarSize={40}>
                 {data.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.amount >= entry.target ? "#04C09E" : "#3182F6"} />
+                  <Cell key={`cell-${index}`} fill={entry.amount >= entry.target ? COLORS.success : COLORS.primary} />
                 ))}
               </Bar>
             </BarChart>

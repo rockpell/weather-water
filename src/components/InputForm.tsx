@@ -1,3 +1,4 @@
+import { COLORS } from "../constants/colors";
 import { Button, Top } from "@toss/tds-mobile";
 import React, { useState } from "react";
 import { useWaterContext } from "../context/WaterContext";
@@ -44,18 +45,18 @@ export const InputForm: React.FC = () => {
         
         {/* 성별 선택 */}
         <div style={{ marginBottom: "24px" }}>
-          <label style={{ fontSize: "15px", color: "#4E5968", fontWeight: 600, display: "block", marginBottom: "8px" }}>
+          <label style={{ fontSize: "15px", color: COLORS.textSubtitle, fontWeight: 600, display: "block", marginBottom: "8px" }}>
             성별
           </label>
           <div style={{ display: "flex", gap: "12px" }}>
             <Button
-              style={{ flex: 1, backgroundColor: gender === "male" ? "#3182F6" : "#F2F4F6", color: gender === "male" ? "#FFF" : "#4E5968" }}
+              style={{ flex: 1, backgroundColor: gender === "male" ? COLORS.primary : COLORS.bgLight, color: gender === "male" ? COLORS.white : COLORS.textSubtitle }}
               onClick={() => setGender("male")}
             >
               남성
             </Button>
             <Button
-              style={{ flex: 1, backgroundColor: gender === "female" ? "#3182F6" : "#F2F4F6", color: gender === "female" ? "#FFF" : "#4E5968" }}
+              style={{ flex: 1, backgroundColor: gender === "female" ? COLORS.primary : COLORS.bgLight, color: gender === "female" ? COLORS.white : COLORS.textSubtitle }}
               onClick={() => setGender("female")}
             >
               여성
@@ -64,7 +65,7 @@ export const InputForm: React.FC = () => {
         </div>
 
         <div style={{ marginBottom: "24px" }}>
-          <label style={{ fontSize: "15px", color: "#4E5968", fontWeight: 600, display: "block", marginBottom: "8px" }}>
+          <label style={{ fontSize: "15px", color: COLORS.textSubtitle, fontWeight: 600, display: "block", marginBottom: "8px" }}>
             키 (cm)
           </label>
           <input
@@ -78,14 +79,14 @@ export const InputForm: React.FC = () => {
               fontSize: "18px",
               borderRadius: "12px",
               border: "1px solid #E5E8EB",
-              backgroundColor: "#F9FAFB",
+              backgroundColor: COLORS.bgChart,
               boxSizing: "border-box"
             }}
           />
         </div>
 
         <div>
-          <label style={{ fontSize: "15px", color: "#4E5968", fontWeight: 600, display: "block", marginBottom: "8px" }}>
+          <label style={{ fontSize: "15px", color: COLORS.textSubtitle, fontWeight: 600, display: "block", marginBottom: "8px" }}>
             몸무게 (kg)
           </label>
           <input
@@ -99,7 +100,7 @@ export const InputForm: React.FC = () => {
               fontSize: "18px",
               borderRadius: "12px",
               border: "1px solid #E5E8EB",
-              backgroundColor: "#F9FAFB",
+              backgroundColor: COLORS.bgChart,
               boxSizing: "border-box"
             }}
           />
