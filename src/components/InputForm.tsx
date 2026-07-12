@@ -31,10 +31,12 @@ export const InputForm: React.FC = () => {
       <Top
         title={<Top.TitleParagraph size={24}>체격 정보 입력</Top.TitleParagraph>}
         subtitleBottom={
-          <Top.SubtitleParagraph size={17}>
-            정확한 목표 수분량을 계산하기 위해<br />
-            키와 몸무게, 성별을 알려주세요.
-          </Top.SubtitleParagraph>
+          <div style={{ marginTop: "8px" }}>
+            <Top.SubtitleParagraph size={15}>
+              정확한 목표 수분량을 계산하기 위해<br />
+              키와 몸무게, 성별을 알려주세요.
+            </Top.SubtitleParagraph>
+          </div>
         }
       />
 

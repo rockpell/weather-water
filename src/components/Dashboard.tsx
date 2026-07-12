@@ -30,9 +30,11 @@ export const Dashboard: React.FC = () => {
       <Top
         title={<Top.TitleParagraph size={24}>오늘 물 몇 잔?</Top.TitleParagraph>}
         subtitleBottom={
-          <Top.SubtitleParagraph size={17}>
-            나만의 맞춤 수분 목표를 달성해보세요.
-          </Top.SubtitleParagraph>
+          <div style={{ marginTop: "8px" }}>
+            <Top.SubtitleParagraph size={15}>
+              나만의 맞춤 수분 목표를 달성해보세요.
+            </Top.SubtitleParagraph>
+          </div>
         }
       />
 
