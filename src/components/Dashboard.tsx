@@ -4,7 +4,7 @@ import { useWaterContext } from "../context/WaterContext";
 import { WeatherWidget, WeatherData } from "./WeatherWidget";
 
 export const Dashboard: React.FC = () => {
-  const { profile, dailyLog, targetWater, addIntake, resetIntake } = useWaterContext();
+  const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile } = useWaterContext();
 
   // Mock Weather Data (API 연동 시 이곳의 상태를 실제 데이터로 업데이트합니다)
   const [weatherData, setWeatherData] = useState<WeatherData>({
@@ -108,9 +108,14 @@ export const Dashboard: React.FC = () => {
           }
           right={<span style={{ fontSize: "15px", color: "#4E5968" }}>{profile?.height}cm / {profile?.weight}kg</span>}
         />
-        <Button variant="weak" size="small" style={{ width: "100%", marginTop: "16px" }} onClick={resetIntake}>
-          오늘 기록 초기화
-        </Button>
+        <div style={{ display: "flex", gap: "12px", marginTop: "16px", marginBottom: "24px" }}>
+          <Button variant="weak" size="small" style={{ flex: 1 }} onClick={resetIntake}>
+            오늘 기록 초기화
+          </Button>
+          <Button variant="weak" size="small" style={{ flex: 1 }} onClick={clearProfile}>
+            프로필 다시 설정
+          </Button>
+        </div>
       </div>
     </div>
   );

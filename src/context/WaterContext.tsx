@@ -14,6 +14,7 @@ export interface DailyLog {
 interface WaterContextType {
   profile: UserProfile | null;
   setProfile: (profile: UserProfile) => void;
+  clearProfile: () => void;
   dailyLog: DailyLog;
   addIntake: (amount: number) => void;
   targetWater: number;
@@ -73,6 +74,11 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setProfileState(newProfile);
   };
 
+  const clearProfile = () => {
+    localStorage.removeItem("water_profile");
+    setProfileState(null);
+  };
+
   const addIntake = (amount: number) => {
     setDailyLogState((prev) => ({
       ...prev,
@@ -89,7 +95,7 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   return (
     <WaterContext.Provider
-      value={{ profile, setProfile, dailyLog, addIntake, targetWater, resetIntake }}
+      value={{ profile, setProfile, clearProfile, dailyLog, addIntake, targetWater, resetIntake }}
     >
       {children}
     </WaterContext.Provider>
