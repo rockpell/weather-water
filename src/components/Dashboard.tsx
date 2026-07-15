@@ -1,69 +1,22 @@
 import { COLORS } from "../constants/colors";
 import { Button, ListRow, Top } from "@toss/tds-mobile";
-import React, { useState } from "react";
+import React from "react";
 import confetti from "canvas-confetti";
 import { useWaterContext } from "../context/WaterContext";
 import { WeatherWidget, WeatherData } from "./WeatherWidget";
 import { WaterProgress } from "./WaterProgress";
 import { WaterDrinkButtons } from "./WaterDrinkButtons";
 import { calculateWeatherBonus } from "../utils/calculations";
+import { useWeather } from "../hooks/useWeather";
 
 interface DashboardProps {
   onGoStats: () => void;
 }
 
-import { useEffect } from "react";
-import { fetchCurrentWeather } from "../utils/weatherApi";
-
 export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
   const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile, beverageSettings, updateBeverageSettings } = useWaterContext();
 
-  const [weatherData, setWeatherData] = useState<WeatherData>({
-    temperature: 0,
-    humidity: 0,
-    condition: "Loading",
-  });
-  const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(true);
-  const [weatherError, setWeatherError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          try {
-            const data = await fetchCurrentWeather(position.coords.latitude, position.coords.longitude);
-            if (isMounted) {
-              setWeatherData(data as WeatherData);
-              setIsWeatherLoading(false);
-            }
-          } catch (error) {
-            if (isMounted) {
-              console.error(error);
-              setWeatherError("날씨 정보를 가져오지 못했습니다.");
-              setIsWeatherLoading(false);
-              setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
-            }
-          }
-        },
-        (error) => {
-          if (isMounted) {
-            console.error(error);
-            setWeatherError("위치 권한이 거부되었습니다.");
-            setIsWeatherLoading(false);
-            setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
-          }
-        }
-      );
-    } else {
-      setIsWeatherLoading(false);
-      setWeatherError("위치 정보를 지원하지 않습니다.");
-      setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
-    }
-
-    return () => { isMounted = false; };
-  }, []);
+  const { weatherData, isWeatherLoading } = useWeather();
 
   // 날씨 보너스 계산
   const weatherBonus = isWeatherLoading ? 0 : calculateWeatherBonus(weatherData.temperature); 
