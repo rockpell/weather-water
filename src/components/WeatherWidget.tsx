@@ -42,9 +42,14 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ weather, isLoading
   if (isLoading) {
     return (
       <div style={{ backgroundColor: COLORS.bgChart, borderRadius: "16px", padding: "20px", marginBottom: "24px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: "16px", color: COLORS.textCaption, fontWeight: 600 }}>현재 위치 날씨를 불러오는 중...</span>
+        <div style={{ display: "flex", alignItems: "center", marginBottom: "16px" }}>
+          <div className="skeleton-box" style={{ width: "32px", height: "32px", borderRadius: "16px", marginRight: "12px" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <div className="skeleton-box" style={{ width: "140px", height: "24px", borderRadius: "6px" }} />
+            <div className="skeleton-box" style={{ width: "180px", height: "16px", borderRadius: "6px" }} />
+          </div>
         </div>
+        <div className="skeleton-box" style={{ width: "100%", height: "70px", borderRadius: "12px" }} />
       </div>
     );
   }
