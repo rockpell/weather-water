@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { fetchCurrentWeather, WeatherResponse } from '../api/weather';
+import { Accuracy, getCurrentLocation } from '@apps-in-toss/web-framework';
 
 interface CachedWeather {
   timestamp: number;
@@ -61,25 +62,38 @@ export const useWeather = () => {
       }
     };
 
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          loadWeather(position.coords.latitude, position.coords.longitude);
-        },
-        (error) => {
+    const fetchLocation = async () => {
+      try {
+        // 1. 우선 토스 앱 내장 브릿지(Native Bridge)를 통해 위치 권한 및 정보를 요청합니다.
+        const position = await getCurrentLocation({ accuracy: Accuracy.Balanced });
+        loadWeather(position.coords.latitude, position.coords.longitude);
+      } catch (bridgeError) {
+        // 2. 만약 토스 앱 외부 브라우저이거나 브릿지가 실패한 경우 웹 표준 API로 폴백(Fallback)합니다.
+        if ("geolocation" in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              loadWeather(position.coords.latitude, position.coords.longitude);
+            },
+            (error) => {
+              if (isMounted) {
+                console.error("Web Geolocation Error:", error);
+                setWeatherError("위치 권한이 거부되었습니다.");
+                setIsWeatherLoading(false);
+                setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
+              }
+            }
+          );
+        } else {
           if (isMounted) {
-            console.error(error);
-            setWeatherError("위치 권한이 거부되었습니다.");
             setIsWeatherLoading(false);
+            setWeatherError("위치 정보를 지원하지 않습니다.");
             setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
           }
         }
-      );
-    } else {
-      setIsWeatherLoading(false);
-      setWeatherError("위치 정보를 지원하지 않습니다.");
-      setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
-    }
+      }
+    };
+
+    fetchLocation();
 
     return () => { isMounted = false; };
   }, []);
