@@ -40,18 +40,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
-      <Top
-        title={<Top.TitleParagraph size={24}>오늘 물 몇 잔?</Top.TitleParagraph>}
-        subtitleBottom={
-          <div style={{ marginTop: "8px" }}>
-            <Top.SubtitleParagraph size={15}>
-              나만의 맞춤 수분 목표를 달성해보세요.
-            </Top.SubtitleParagraph>
-          </div>
-        }
-      />
-
-      <div style={{ padding: "0 24px", marginTop: "16px", flex: 1, overflowY: "auto" }}>
+      <div style={{ padding: "16px 24px", flex: 1, overflowY: "auto" }}>
+        <p style={{ fontSize: "15px", color: COLORS.textSubtitle, marginTop: 0, marginBottom: "24px" }}>
+          나만의 맞춤 수분 목표를 달성해보세요.
+        </p>
         {/* Weather Widget */}
         <WeatherWidget 
           weather={weatherData} 

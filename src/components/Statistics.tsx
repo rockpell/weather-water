@@ -46,18 +46,10 @@ export const Statistics: React.FC<StatisticsProps> = ({ onBack }) => {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
-      <Top
-        title={<Top.TitleParagraph size={24}>주간 통계</Top.TitleParagraph>}
-        subtitleBottom={
-          <div style={{ marginTop: "8px" }}>
-            <Top.SubtitleParagraph size={15}>
-              지난 7일간의 수분 섭취량을 한눈에 확인하세요.
-            </Top.SubtitleParagraph>
-          </div>
-        }
-      />
-
-      <div style={{ padding: "0 24px", flex: 1, overflowY: "auto" }}>
+      <div style={{ padding: "16px 24px", flex: 1, overflowY: "auto" }}>
+        <p style={{ fontSize: "15px", color: COLORS.textSubtitle, marginTop: 0, marginBottom: "24px" }}>
+          최근 7일간의 수분 섭취 기록입니다.
+        </p>
         <div style={{ width: "100%", height: 300, marginTop: "24px", backgroundColor: COLORS.bgChart, padding: "16px 0", borderRadius: "16px" }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 20, right: 20, left: -20, bottom: 0 }}>

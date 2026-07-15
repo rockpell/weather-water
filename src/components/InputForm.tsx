@@ -29,19 +29,11 @@ export const InputForm: React.FC = () => {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100vh" }}>
-      <Top
-        title={<Top.TitleParagraph size={24}>체격 정보 입력</Top.TitleParagraph>}
-        subtitleBottom={
-          <div style={{ marginTop: "8px" }}>
-            <Top.SubtitleParagraph size={15}>
-              정확한 목표 수분량을 계산하기 위해<br />
-              키와 몸무게, 성별을 알려주세요.
-            </Top.SubtitleParagraph>
-          </div>
-        }
-      />
-
-      <div style={{ padding: "0 24px", marginTop: "24px", flex: 1 }}>
+      <div style={{ padding: "16px 24px", flex: 1 }}>
+        <p style={{ fontSize: "15px", color: COLORS.textSubtitle, marginTop: 0, marginBottom: "24px" }}>
+          정확한 목표 수분량을 계산하기 위해<br />
+          키와 몸무게, 성별을 알려주세요.
+        </p>
         
         {/* 성별 선택 */}
         <div style={{ marginBottom: "24px" }}>
