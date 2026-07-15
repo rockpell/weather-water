@@ -15,6 +15,7 @@
     "@apps-in-toss/web-framework": "^2.10.5",
     "@emotion/react": "^11.0.0",
     "@granite-js/plugin-sentry": "^1.0.36",
+    "@sentry/react-native": "^8.18.0",
     "@toss/tds-colors": "latest",
     "@toss/tds-mobile": "latest",
     "@toss/tds-mobile-ait": "latest",
