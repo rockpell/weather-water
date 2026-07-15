@@ -1,4 +1,5 @@
 import { defineConfig } from "@apps-in-toss/web-framework/config";
+import { sentry } from "@granite-js/plugin-sentry";
 
 export default defineConfig({
   appName: "weather-water",
@@ -20,6 +21,9 @@ export default defineConfig({
       name: 'geolocation',
       access: 'access',
     }
+  ],
+  plugins: [
+    sentry({ useClient: false }),
   ],
   outdir: "dist",
 });
