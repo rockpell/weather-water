@@ -16,10 +16,10 @@ interface DashboardProps {
 export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
   const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile, beverageSettings, updateBeverageSettings } = useWaterContext();
 
-  const { weatherData, isWeatherLoading } = useWeather();
+  const { weatherData, isWeatherLoading, weatherError } = useWeather();
 
-  // 날씨 보너스 계산
-  const weatherBonus = isWeatherLoading ? 0 : calculateWeatherBonus(weatherData.temperature); 
+  // 날씨 보너스 계산 (weatherData가 없으면 0)
+  const weatherBonus = isWeatherLoading || !weatherData ? 0 : calculateWeatherBonus(weatherData.temperature); 
   const finalTargetWater = targetWater + weatherBonus;
 
   const handleDrink = (amount: number) => {
@@ -49,6 +49,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
           weather={weatherData} 
           isLoading={isWeatherLoading} 
           bonusWater={weatherBonus} 
+          error={weatherError}
         />
 
         {/* Progress Display */}

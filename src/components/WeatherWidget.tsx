@@ -10,12 +10,13 @@ export interface WeatherData {
 }
 
 interface WeatherWidgetProps {
-  weather: WeatherData;
+  weather: WeatherData | null;
   isLoading: boolean;
   bonusWater: number; // 추가 권장 수분량 (mL)
+  error?: string | null;
 }
 
-export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ weather, isLoading, bonusWater }) => {
+export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ weather, isLoading, bonusWater, error }) => {
   // 불쾌지수 계산식: 1.8 * T - 0.55 * (1 - H/100) * (1.8 * T - 26) + 32
   const calculateDiscomfortIndex = (temp: number, hum: number) => {
     return 1.8 * temp - 0.55 * (1 - hum / 100) * (1.8 * temp - 26) + 32;
@@ -43,6 +44,24 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ weather, isLoading
       <div style={{ backgroundColor: COLORS.bgChart, borderRadius: "16px", padding: "20px", marginBottom: "24px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontSize: "16px", color: COLORS.textCaption, fontWeight: 600 }}>현재 위치 날씨를 불러오는 중...</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !weather) {
+    return (
+      <div style={{ backgroundColor: COLORS.bgChart, borderRadius: "16px", padding: "20px", marginBottom: "24px" }}>
+        <div style={{ display: "flex", alignItems: "center", marginBottom: "8px" }}>
+          <span style={{ fontSize: "32px", marginRight: "12px" }}>🚫</span>
+          <div>
+            <h4 style={{ margin: 0, fontSize: "18px", color: COLORS.textTitle, fontWeight: "bold" }}>
+              {error || "날씨 정보를 불러올 수 없습니다."}
+            </h4>
+            <span style={{ fontSize: "14px", color: COLORS.textSubtitle, marginTop: "4px", display: "inline-block" }}>
+              날씨 기반 추가 수분량 추천이 비활성화되었습니다.
+            </span>
+          </div>
         </div>
       </div>
     );

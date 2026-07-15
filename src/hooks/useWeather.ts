@@ -11,11 +11,7 @@ const CACHE_KEY = "weather_cache";
 const CACHE_DURATION = 1000 * 60 * 30; // 30분 캐싱
 
 export const useWeather = () => {
-  const [weatherData, setWeatherData] = useState<WeatherResponse>({
-    temperature: 0,
-    humidity: 0,
-    condition: "Loading",
-  });
+  const [weatherData, setWeatherData] = useState<WeatherResponse | null>(null);
   const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(true);
   const [weatherError, setWeatherError] = useState<string | null>(null);
 
@@ -57,7 +53,6 @@ export const useWeather = () => {
           console.error(error);
           setWeatherError("날씨 정보를 가져오지 못했습니다.");
           setIsWeatherLoading(false);
-          setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
         }
       }
     };
@@ -79,7 +74,6 @@ export const useWeather = () => {
                 console.error("Web Geolocation Error:", error);
                 setWeatherError("위치 권한이 거부되었습니다.");
                 setIsWeatherLoading(false);
-                setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
               }
             }
           );
@@ -87,7 +81,6 @@ export const useWeather = () => {
           if (isMounted) {
             setIsWeatherLoading(false);
             setWeatherError("위치 정보를 지원하지 않습니다.");
-            setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
           }
         }
       }
