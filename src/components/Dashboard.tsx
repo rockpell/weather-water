@@ -12,19 +12,61 @@ interface DashboardProps {
   onGoStats: () => void;
 }
 
+import { useEffect } from "react";
+import { fetchCurrentWeather } from "../utils/weatherApi";
+
 export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
   const { profile, dailyLog, targetWater, addIntake, resetIntake, clearProfile, beverageSettings, updateBeverageSettings } = useWaterContext();
 
-  // Mock Weather Data (API 연동 시 이곳의 상태를 실제 데이터로 업데이트합니다)
   const [weatherData, setWeatherData] = useState<WeatherData>({
-    temperature: 28.5,
-    humidity: 60,
-    condition: "Clear",
+    temperature: 0,
+    humidity: 0,
+    condition: "Loading",
   });
-  const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(false); // 실제론 초기에 true로 시작
+  const [isWeatherLoading, setIsWeatherLoading] = useState<boolean>(true);
+  const [weatherError, setWeatherError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const data = await fetchCurrentWeather(position.coords.latitude, position.coords.longitude);
+            if (isMounted) {
+              setWeatherData(data as WeatherData);
+              setIsWeatherLoading(false);
+            }
+          } catch (error) {
+            if (isMounted) {
+              console.error(error);
+              setWeatherError("날씨 정보를 가져오지 못했습니다.");
+              setIsWeatherLoading(false);
+              setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
+            }
+          }
+        },
+        (error) => {
+          if (isMounted) {
+            console.error(error);
+            setWeatherError("위치 권한이 거부되었습니다.");
+            setIsWeatherLoading(false);
+            setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
+          }
+        }
+      );
+    } else {
+      setIsWeatherLoading(false);
+      setWeatherError("위치 정보를 지원하지 않습니다.");
+      setWeatherData({ temperature: 28, humidity: 60, condition: "Clear" }); // fallback
+    }
+
+    return () => { isMounted = false; };
+  }, []);
 
   // 날씨 보너스 계산
-  const weatherBonus = calculateWeatherBonus(weatherData.temperature); 
+  const weatherBonus = isWeatherLoading ? 0 : calculateWeatherBonus(weatherData.temperature); 
   const finalTargetWater = targetWater + weatherBonus;
 
   const handleDrink = (amount: number) => {
