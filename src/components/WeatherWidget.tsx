@@ -1,6 +1,7 @@
 import { COLORS } from "../constants/colors";
 import { ListRow } from "@toss/tds-mobile";
 import React from "react";
+import { getWeatherMessage } from "../utils/calculations";
 
 export interface WeatherData {
   temperature: number; // °C
@@ -74,9 +75,7 @@ export const WeatherWidget: React.FC<WeatherWidgetProps> = ({ weather, isLoading
           </span>
         </div>
         <p style={{ margin: "8px 0 0 0", fontSize: "13px", color: COLORS.textCaption, lineHeight: 1.4 }}>
-          {bonusWater > 0 
-            ? "덥고 건조한 날씨라 물을 더 마시는 게 좋아요!" 
-            : "날씨가 쾌적해서 기본 수분량만 채우셔도 충분해요."}
+          {getWeatherMessage(weather.temperature, weather.humidity)}
         </p>
       </div>
     </div>
