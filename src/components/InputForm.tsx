@@ -50,13 +50,21 @@ export const InputForm: React.FC = () => {
           </label>
           <div style={{ display: "flex", gap: "12px" }}>
             <Button
-              style={{ flex: 1, backgroundColor: gender === "male" ? COLORS.primary : COLORS.bgLight, color: gender === "male" ? COLORS.white : COLORS.textSubtitle }}
+              style={{
+                flex: 1,
+                backgroundColor: gender === "male" ? COLORS.primary : COLORS.bgLight,
+                color: gender === "male" ? COLORS.white : COLORS.textTitle,
+              }}
               onClick={() => setGender("male")}
             >
               남성
             </Button>
             <Button
-              style={{ flex: 1, backgroundColor: gender === "female" ? COLORS.primary : COLORS.bgLight, color: gender === "female" ? COLORS.white : COLORS.textSubtitle }}
+              style={{
+                flex: 1,
+                backgroundColor: gender === "female" ? COLORS.primary : COLORS.bgLight,
+                color: gender === "female" ? COLORS.white : COLORS.textTitle,
+              }}
               onClick={() => setGender("female")}
             >
               여성
