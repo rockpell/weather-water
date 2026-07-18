@@ -18,31 +18,28 @@ export const useWeather = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const loadWeather = async (lat: number, lon: number) => {
-      // 1. 캐시 확인
-      const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) {
-        try {
-          const parsed: CachedWeather = JSON.parse(cached);
-          if (Date.now() - parsed.timestamp < CACHE_DURATION) {
-            if (isMounted) {
-              setWeatherData(parsed.data);
-              setIsWeatherLoading(false);
-            }
-            return;
-          }
-        } catch (e) {
-          console.error("Failed to parse weather cache", e);
+    // 1. 캐시 확인부터 먼저 수행하여 불필요한 위치 접근(API)을 방지합니다.
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached) {
+      try {
+        const parsed: CachedWeather = JSON.parse(cached);
+        if (Date.now() - parsed.timestamp < CACHE_DURATION) {
+          setWeatherData(parsed.data);
+          setIsWeatherLoading(false);
+          return; // 캐시가 유효하면 여기서 종료
         }
+      } catch (e) {
+        console.error("Failed to parse weather cache", e);
       }
+    }
 
-      // 2. API 호출
+    const loadWeather = async (lat: number, lon: number) => {
+      // 2. 캐시가 만료되었거나 없을 때만 실제 API 호출
       try {
         const data = await fetchCurrentWeather(lat, lon);
         if (isMounted) {
           setWeatherData(data);
           setIsWeatherLoading(false);
-          // 3. 새로운 데이터를 캐시에 저장
           localStorage.setItem(CACHE_KEY, JSON.stringify({
             timestamp: Date.now(),
             data: data
