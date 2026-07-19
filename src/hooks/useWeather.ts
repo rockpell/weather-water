@@ -69,9 +69,14 @@ export const useWeather = () => {
             (error) => {
               if (isMounted) {
                 console.error("Web Geolocation Error:", error);
-                setWeatherError("위치 권한이 거부되었습니다.");
+                setWeatherError("위치를 확인할 수 없습니다. 브라우저/OS의 위치 서비스를 확인해주세요.");
                 setIsWeatherLoading(false);
               }
+            },
+            {
+              enableHighAccuracy: true,
+              timeout: 15000,
+              maximumAge: 0
             }
           );
         } else {

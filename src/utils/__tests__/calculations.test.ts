@@ -3,12 +3,11 @@ import { calculateBaseTarget, calculateWeatherBonus } from '../calculations';
 
 describe('Water Calculations', () => {
   describe('calculateBaseTarget', () => {
-    it('calculates 35mL per kg for male', () => {
-      expect(calculateBaseTarget(70, 'male')).toBe(2450);
-    });
-
-    it('calculates 30mL per kg for female', () => {
-      expect(calculateBaseTarget(60, 'female')).toBe(1800);
+    it('calculates 80% of 30mL per kg regardless of gender', () => {
+      // 70kg * 30 * 0.8 = 1680
+      expect(calculateBaseTarget(70, 'male')).toBe(1680);
+      // 60kg * 30 * 0.8 = 1440
+      expect(calculateBaseTarget(60, 'female')).toBe(1440);
     });
 
     it('returns 0 for zero or negative weight', () => {

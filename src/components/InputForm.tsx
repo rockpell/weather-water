@@ -6,9 +6,20 @@ import { Analytics } from "@apps-in-toss/web-framework";
 
 export const InputForm: React.FC = () => {
   const { setProfile } = useWaterContext();
-  const [height, setHeight] = useState<string>("170");
-  const [weight, setWeight] = useState<string>("65");
+  const [height, setHeight] = useState<string>("174");
+  const [weight, setWeight] = useState<string>("74");
   const [gender, setGender] = useState<"male" | "female">("male");
+
+  const handleGenderChange = (newGender: "male" | "female") => {
+    setGender(newGender);
+    if (newGender === "female") {
+      setHeight("161");
+      setWeight("58");
+    } else {
+      setHeight("174");
+      setWeight("74");
+    }
+  };
 
   React.useEffect(() => {
     Analytics.screen({ log_name: "view_input_form" });
@@ -54,7 +65,7 @@ export const InputForm: React.FC = () => {
                 backgroundColor: gender === "male" ? COLORS.primary : COLORS.bgLight,
                 color: gender === "male" ? COLORS.white : COLORS.textTitle,
               }}
-              onClick={() => setGender("male")}
+              onClick={() => handleGenderChange("male")}
             >
               남성
             </Button>
@@ -64,7 +75,7 @@ export const InputForm: React.FC = () => {
                 backgroundColor: gender === "female" ? COLORS.primary : COLORS.bgLight,
                 color: gender === "female" ? COLORS.white : COLORS.textTitle,
               }}
-              onClick={() => setGender("female")}
+              onClick={() => handleGenderChange("female")}
             >
               여성
             </Button>
