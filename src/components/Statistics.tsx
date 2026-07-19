@@ -3,6 +3,7 @@ import { Top, Button } from "@toss/tds-mobile";
 import React from "react";
 import { useWaterContext } from "../context/WaterContext";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
+import { Analytics } from "@apps-in-toss/web-framework";
 
 interface StatisticsProps {
   onBack: () => void;
@@ -10,6 +11,10 @@ interface StatisticsProps {
 
 export const Statistics: React.FC<StatisticsProps> = ({ onBack }) => {
   const { history, targetWater } = useWaterContext();
+
+  React.useEffect(() => {
+    Analytics.screen({ log_name: "view_statistics" });
+  }, []);
 
   // Generate last 7 days data
   const data = [];
@@ -67,7 +72,7 @@ export const Statistics: React.FC<StatisticsProps> = ({ onBack }) => {
         </div>
 
         <div style={{ marginTop: "32px", marginBottom: "24px" }}>
-          <Button size="large" style={{ width: "100%" }} onClick={onBack}>
+          <Button size="large" style={{ width: "100%" }} onClick={() => { Analytics.click({ log_name: "click_back_to_dashboard" }); onBack(); }}>
             대시보드로 돌아가기
           </Button>
         </div>

@@ -2,12 +2,17 @@ import { COLORS } from "../constants/colors";
 import { Button, Top } from "@toss/tds-mobile";
 import React, { useState } from "react";
 import { useWaterContext } from "../context/WaterContext";
+import { Analytics } from "@apps-in-toss/web-framework";
 
 export const InputForm: React.FC = () => {
   const { setProfile } = useWaterContext();
   const [height, setHeight] = useState<string>("170");
   const [weight, setWeight] = useState<string>("65");
   const [gender, setGender] = useState<"male" | "female">("male");
+
+  React.useEffect(() => {
+    Analytics.screen({ log_name: "view_input_form" });
+  }, []);
 
   const handleSubmit = () => {
     const parsedHeight = parseFloat(height);
@@ -23,6 +28,8 @@ export const InputForm: React.FC = () => {
       weight: parsedWeight,
       gender,
     });
+    
+    Analytics.click({ log_name: "submit_profile", height: parsedHeight, weight: parsedWeight, gender });
   };
 
   const isFormValid = height.trim() !== "" && weight.trim() !== "";

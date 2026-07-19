@@ -8,6 +8,7 @@ import { WaterProgress } from "./WaterProgress";
 import { WaterDrinkButtons } from "./WaterDrinkButtons";
 import { calculateWeatherBonus } from "../utils/calculations";
 import { useWeather } from "../hooks/useWeather";
+import { Analytics } from "@apps-in-toss/web-framework";
 
 interface DashboardProps {
   onGoStats: () => void;
@@ -18,6 +19,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
 
   const { weatherData, isWeatherLoading, weatherError } = useWeather();
 
+  React.useEffect(() => {
+    Analytics.screen({ log_name: "view_dashboard" });
+  }, []);
+
   // 날씨 보너스 계산 (weatherData가 없으면 0)
   const weatherBonus = isWeatherLoading || !weatherData ? 0 : calculateWeatherBonus(weatherData.temperature); 
   const finalTargetWater = targetWater + weatherBonus;
@@ -25,6 +30,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
   const handleDrink = (amount: number) => {
     const isAlreadyReached = dailyLog.intakeAmount >= finalTargetWater;
     addIntake(amount);
+    
+    Analytics.click({ log_name: "click_drink_button", amount });
     
     // 폭죽 이펙트: 새롭게 100%를 달성했을 때만 (수분이 줄었다가 다시 달성해도 터짐)
     if (amount > 0 && !isAlreadyReached && dailyLog.intakeAmount + amount >= finalTargetWater) {
@@ -79,10 +86,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ onGoStats }) => {
         )}
 
         <div style={{ marginTop: import.meta.env.DEV ? "0px" : "16px", marginBottom: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <Button size="large" style={{ width: "100%" }} onClick={onGoStats}>
+          <Button size="large" style={{ width: "100%" }} onClick={() => { Analytics.click({ log_name: "click_go_statistics" }); onGoStats(); }}>
             주간 통계 보기
           </Button>
-          <Button variant="weak" size="small" style={{ width: "100%" }} onClick={clearProfile}>
+          <Button variant="weak" size="small" style={{ width: "100%" }} onClick={() => { Analytics.click({ log_name: "click_reset_profile" }); clearProfile(); }}>
             프로필 다시 설정
           </Button>
         </div>
