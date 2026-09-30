@@ -130,7 +130,7 @@ export const WaterProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const resetIntake = () => {
-    setDailyLogState((prev) => {
+    setDailyLogState(() => {
       const todayStr = getTodayString();
       setHistoryState((prevHistory) => {
         const newHistory = { ...prevHistory, [todayStr]: 0 };

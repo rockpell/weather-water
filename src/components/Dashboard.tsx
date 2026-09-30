@@ -1,9 +1,9 @@
 import { COLORS } from "../constants/colors";
-import { Button, ListRow, Top } from "@toss/tds-mobile";
+import { Button, ListRow } from "@toss/tds-mobile";
 import React from "react";
 import confetti from "canvas-confetti";
 import { useWaterContext } from "../context/WaterContext";
-import { WeatherWidget, WeatherData } from "./WeatherWidget";
+import { WeatherWidget } from "./WeatherWidget";
 import { WaterProgress } from "./WaterProgress";
 import { WaterDrinkButtons } from "./WaterDrinkButtons";
 import { calculateWeatherBonus } from "../utils/calculations";

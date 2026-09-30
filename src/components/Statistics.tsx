@@ -1,5 +1,5 @@
 import { COLORS } from "../constants/colors";
-import { Top, Button } from "@toss/tds-mobile";
+import { Button } from "@toss/tds-mobile";
 import React from "react";
 import { useWaterContext } from "../context/WaterContext";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";

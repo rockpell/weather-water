@@ -1,4 +1,4 @@
-export const calculateBaseTarget = (weight: number, gender: 'male' | 'female' | string): number => {
+export const calculateBaseTarget = (weight: number, _gender: 'male' | 'female' | string): number => {
   if (weight <= 0) return 0;
   // WHO 권장 수분 섭취량 (몸무게 * 30ml) 중
   // 식사로 섭취하는 수분(약 20%)을 제외한 80%만 물로 섭취하도록 계산

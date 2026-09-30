@@ -1,12 +1,11 @@
 import { COLORS } from "../constants/colors";
-import { ListRow } from "@toss/tds-mobile";
 import React from "react";
 import { getWeatherMessage } from "../utils/calculations";
 
 export interface WeatherData {
   temperature: number; // °C
   humidity: number; // %
-  condition: "Clear" | "Clouds" | "Rain" | "Snow" | "Loading";
+  condition: string; // OpenWeather weather[0].main (Clear, Clouds, Rain, Snow 등)
 }
 
 interface WeatherWidgetProps {

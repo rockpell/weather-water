@@ -1,5 +1,5 @@
 import { COLORS } from "../constants/colors";
-import { Button, Top } from "@toss/tds-mobile";
+import { Button } from "@toss/tds-mobile";
 import React, { useState } from "react";
 import { useWaterContext } from "../context/WaterContext";
 import { Analytics } from "@apps-in-toss/web-framework";

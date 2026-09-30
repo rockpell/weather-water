@@ -10,7 +10,7 @@ export const WaterProgress: React.FC<WaterProgressProps> = ({ targetWater, intak
   const actualPercentage = (intakeAmount / targetWater) * 100;
   const progressWidth = Math.max(Math.min(actualPercentage, 100), 0);
 
-  let progressColor = COLORS.primary;
+  let progressColor: string = COLORS.primary;
   if (actualPercentage >= 150) progressColor = COLORS.danger;
   else if (actualPercentage >= 100) progressColor = COLORS.success;
   else if (actualPercentage < 0) progressColor = COLORS.warning;
