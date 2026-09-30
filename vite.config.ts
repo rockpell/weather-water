@@ -2,8 +2,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
 
+import aitDevtools from "@apps-in-toss/devtools/unplugin";
+
 export default defineConfig({
   plugins: [
+    aitDevtools.vite(),
     react(),
     sentryVitePlugin({
       org: "rockpell",
@@ -14,5 +17,5 @@ export default defineConfig({
   ],
   build: {
     sourcemap: true,
-  }
+  },
 });
